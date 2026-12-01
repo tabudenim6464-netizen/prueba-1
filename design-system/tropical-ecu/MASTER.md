@@ -37,6 +37,17 @@ Reglas: el mango no se usa para texto largo y el verde solo para acciones de Wha
 - **Galería:** foto principal en proporción 4/5 con `object-fit: contain` y miniaturas de 64–72 px. Si el producto tiene una sola foto, no se muestran miniaturas.
 - **Ventana de pedido (`<dialog>`):** en celular es una hoja inferior y en escritorio va centrada. Pagos: contraentrega o anticipado con −5%. Valida en línea y, al enviar, muestra un resumen de errores con enlaces.
 
+## Celular (menos de 900 px)
+
+- **Portada:** las fotos van primero, en una franja de 3, y debajo el título.
+- **Header:** se esconde al bajar y reaparece al subir.
+- **Barra fija inferior** con nombre, precio, color y **Hacer pedido**. Aparece cuando estás dentro de un producto y su botón no está a la vista. Respeta `safe-area-inset-bottom`.
+- **Galería:** se desliza con el dedo para cambiar de foto o color, con flechas, contador y botón para ampliar.
+- **Visor a pantalla completa** con deslizamiento nativo (scroll-snap) y zoom con dos dedos.
+- **Formulario:** `inputmode`, `enterkeyhint` y `autocapitalize` para que el teclado sea el correcto.
+- `viewport-fit=cover`, márgenes con `env(safe-area-inset-*)` y `touch-action: manipulation` para quitar el retraso al tocar.
+- Pruebas hechas en 320, 375 y 390 px y en horizontal (740×375).
+
 ## Movimiento
 
 Transiciones de 200–280 ms con `cubic-bezier(.2,.7,.2,1)` y escala 0,97 al tocar. Con `prefers-reduced-motion`, todas las animaciones se desactivan.
