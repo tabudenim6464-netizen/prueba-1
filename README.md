@@ -25,3 +25,14 @@ El número de WhatsApp se cambia en una sola línea: `const WA_DISPLAY='09804233
 ## Publicar
 
 Activa GitHub Pages en *Settings → Pages → Branch: `main` / root*. La página quedará en https://tabudenim6464-netizen.github.io/prueba-1/
+
+## Navidad
+
+La decoración navideña (franja de anuncio con luces, nieve, sección "Regalos de Navidad" y textos festivos) se activa con una sola línea al inicio de `index.html`:
+
+```js
+window.NAVIDAD=true;   // pon false para quitarla después de las fiestas
+```
+
+Para elegir otros productos de regalo, edita la lista `GIFTS` (usa los `id` de `PRODUCTS`).
+

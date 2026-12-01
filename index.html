@@ -10,6 +10,8 @@
 (function(){var t;try{t=localStorage.getItem('tropicalecu.theme')}catch(e){}
 if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
 document.documentElement.dataset.theme=t;
+/* NAVIDAD: pon false para quitar toda la decoración navideña */
+window.NAVIDAD=true;if(window.NAVIDAD)document.documentElement.classList.add('xmas');
 var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='light'?'#F6F4EF':'#0B0F0D';})();
 </script>
 <meta name="description" content="Tropical Ecu — catálogo de ropa y calzado urbano en Ecuador: pantalones baggy, cargo, conjuntos, polos, sneakers y botines. Elige color y talla y pide por WhatsApp.">
@@ -37,7 +39,7 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='lig
   --bg:#0B0F0D;--surface:#121815;--surface-2:#19211D;--line:#27312C;--line-strong:#3A4640;
   --text:#F4F1EA;--muted:#A9B3AD;--subtle:#7F8A84;
   --mango:#FFB23F;--mango-ink:#1A1206;--mango-bg:#FFB23F;--leaf:#2BD47D;--leaf-ink:#04140B;--wa-bg:#2BD47D;--wa-ink:#04140B;
-  --header-bg:rgba(11,15,13,.86);--bar-bg:rgba(18,24,21,.96);--swatch-ring:rgba(255,255,255,.22);--danger:#FF8A8A;--danger-line:rgba(255,107,107,.5);--danger-bg:rgba(255,107,107,.08);--glow-a:rgba(255,178,63,.16);--glow-b:rgba(43,212,125,.10);--sheet-shadow:rgba(0,0,0,.5);
+  --header-bg:rgba(11,15,13,.86);--bar-bg:rgba(18,24,21,.96);--swatch-ring:rgba(255,255,255,.22);--danger:#FF8A8A;--danger-line:rgba(255,107,107,.5);--danger-bg:rgba(255,107,107,.08);--glow-a:rgba(255,178,63,.16);--xmas:#FF7A7E;--xmas-bg:#C8102E;--xmas-ink:#FFFFFF;--snow:rgba(255,255,255,.85);--glow-b:rgba(43,212,125,.10);--sheet-shadow:rgba(0,0,0,.5);
   --photo:#E7E5E0;
   --radius:14px;--radius-sm:10px;
   --font-display:"Anton",Impact,"Arial Narrow",sans-serif;
@@ -53,7 +55,7 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='lig
   --photo:#ECE9E3;
   --header-bg:rgba(246,244,239,.86);--bar-bg:rgba(255,255,255,.96);--swatch-ring:rgba(0,0,0,.18);
   --danger:#B3261E;--danger-line:rgba(179,38,30,.45);--danger-bg:rgba(179,38,30,.06);
-  --glow-a:rgba(255,178,63,.22);--glow-b:rgba(43,212,125,.12);--sheet-shadow:rgba(0,0,0,.16);
+  --glow-a:rgba(255,178,63,.22);--xmas:#B3261E;--snow:rgba(110,135,160,.55);--glow-b:rgba(43,212,125,.12);--sheet-shadow:rgba(0,0,0,.16);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -397,11 +399,57 @@ body:has(.lightbox[open]){overflow:hidden}
 /* Respaldo para navegadores sin View Transitions: solo colores, 250 ms */
 .theme-fade,.theme-fade *,.theme-fade *::before,.theme-fade *::after{transition:background-color .25s ease,color .25s ease,border-color .25s ease,fill .25s ease!important}
 
+/* ===== Navidad (todo depende de la clase .xmas en <html>) ===== */
+.xmas-only{display:none}
+.xmas .xmas-only{display:block}
+.xmas .xmas-bar{position:relative;background:var(--xmas-bg);color:var(--xmas-ink);font-size:14px;line-height:1.4}
+.xmas-bar-in{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:46px;padding-top:6px;padding-bottom:10px}
+.xmas-bar p{margin:0;display:flex;align-items:center;gap:8px}
+.xmas-bar p svg{flex:none;color:#FFD54F}
+.snow-toggle{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;font-weight:700;font-size:13px;cursor:pointer;transition:background-color .2s var(--ease)}
+.snow-toggle:hover{background:rgba(255,255,255,.12)}
+.snow-toggle[aria-pressed="true"]{background:#fff;color:var(--xmas-bg);border-color:#fff}
+@media(max-width:560px){.xmas-bar p span{font-size:13px}.xb-long{display:none}.snow-toggle span{display:none}.snow-toggle{width:40px;height:40px;padding:0;justify-content:center}}
+/* Luces: dos capas que se alternan (solo opacidad = animación compuesta, barata) */
+.lights{position:absolute;left:0;right:0;bottom:-5px;height:10px;pointer-events:none}
+.lights::before,.lights::after{content:"";position:absolute;inset:0;background-repeat:repeat-x;background-size:56px 10px}
+.lights::before{background-image:radial-gradient(circle at 8px 5px,#FFD54F 3px,transparent 4px),radial-gradient(circle at 36px 5px,#2BD47D 3px,transparent 4px)}
+.lights::after{background-image:radial-gradient(circle at 22px 5px,#FF5252 3px,transparent 4px),radial-gradient(circle at 50px 5px,#64B5F6 3px,transparent 4px);animation:twinkle 1.6s ease-in-out infinite alternate}
+.lights::before{animation:twinkle 1.6s ease-in-out infinite alternate-reverse}
+@keyframes twinkle{from{opacity:.25}to{opacity:1}}
+/* Nieve */
+.xmas .snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
+.xmas .snow[hidden]{display:none}
+/* Portada */
+.xmas .hero::after{background:radial-gradient(closest-side,rgba(200,16,46,.14),transparent 70%)}
+.xmas .hero .eyebrow{color:var(--xmas)}
+/* Regalos */
+.xmas .gifts{display:block;border-top:1px solid var(--line);background:linear-gradient(180deg,rgba(200,16,46,.06),transparent 70%)}
+.xmas-eyebrow{color:var(--xmas)!important}
+.xmas-eyebrow::before{display:none}
+.xmas-eyebrow svg{flex:none}
+.gift-row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,1fr);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;scrollbar-width:thin}
+.gift-row .gift-card{scroll-snap-align:start}
+@media(max-width:700px){.gift-row{grid-auto-columns:62%}}
+.gift-card .ph{position:relative}
+.ribbon{position:absolute;top:10px;left:10px;z-index:1;background:var(--xmas-bg);color:#fff;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:5px 10px;border-radius:999px;box-shadow:0 4px 12px rgba(200,16,46,.35)}
+.xmas-wish{color:var(--xmas)!important;font-weight:700}
+@media(prefers-reduced-motion:reduce){.lights::before,.lights::after{animation:none;opacity:1}}
+
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <a class="skip" href="#catalogo">Saltar al catálogo</a>
+
+<div class="xmas-only xmas-bar" role="region" aria-label="Edición Navidad">
+  <div class="wrap xmas-bar-in">
+    <p><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 2.9 6.6 7.1.6-5.4 4.7 1.6 7.1L12 17.3 5.8 21l1.6-7.1L2 9.2l7.1-.6z"/></svg><span><b>Edición Navidad</b> · Regala estilo urbano<span class="xb-long"> esta temporada. Pedidos al WhatsApp <b class="wa-num">0980423367</b></span></span></p>
+    <button type="button" class="snow-toggle" id="snowToggle" aria-pressed="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M4.9 4.9l14.2 14.2M2 12h20M4.9 19.1 19.1 4.9M9 3.5l3 2 3-2M9 20.5l3-2 3 2M3.5 9l2 3-2 3M20.5 9l-2 3 2 3"/></svg><span>Nieve</span></button>
+  </div>
+  <span class="lights" aria-hidden="true"></span>
+</div>
+<canvas class="xmas-only snow" id="snow" aria-hidden="true"></canvas>
 
 <header class="header">
   <div class="wrap">
@@ -421,7 +469,7 @@ body:has(.lightbox[open]){overflow:hidden}
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <span class="eyebrow">Streetwear · Ecuador</span>
+        <span class="eyebrow" data-xmas-text="Edición Navidad · Ecuador">Streetwear · Ecuador</span>
         <h1>Fit amplio.<br><em>Actitud</em><br>tropical.</h1>
         <p>Ropa y calzado con estilo urbano: pantalones baggy, cargo, conjuntos, polos, sneakers y botines. Elige color y talla, y haz tu pedido directo por WhatsApp.</p>
         <div class="hero-ctas">
@@ -448,6 +496,16 @@ body:has(.lightbox[open]){overflow:hidden}
       <li><span class="perk-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span><div><b>Atención por WhatsApp</b><span class="wa-num">0980423367</span></div></li>
       <li><span class="perk-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><div><b>Envío a tu ciudad</b><span>Costo confirmado por WhatsApp</span></div></li>
     </ul>
+  </section>
+
+  <section class="section xmas-only gifts" id="regalos" aria-labelledby="giftsT">
+    <div class="wrap">
+      <div class="section-head">
+        <div><span class="eyebrow xmas-eyebrow"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg> Regalos de Navidad</span><h2 id="giftsT">Regala estilo</h2></div>
+        <p>Nuestras ideas para regalar esta temporada. Toca uno para elegir color y talla.</p>
+      </div>
+      <div class="gift-row" id="giftRow"></div>
+    </div>
   </section>
 
   <section class="section" id="catalogo" style="scroll-margin-top:68px">
@@ -492,6 +550,7 @@ body:has(.lightbox[open]){overflow:hidden}
     <div>
       <span class="logo-stack" role="img" aria-label="Tropical EC · Creative Studio · Since 2025"></span>
       <p>Estilo urbano. Actitud tropical.</p>
+      <p class="xmas-only xmas-wish">¡Felices fiestas! Gracias por comprar con nosotros esta Navidad.</p>
       <small>Precios en USD · Pedidos por WhatsApp al <b class="wa-num">0980423367</b></small>
     </div>
     <div class="theme-switch" role="radiogroup" aria-label="Apariencia">
@@ -963,7 +1022,7 @@ function sendPaymentOrder(customer){
 ✅ *Con descuento:* ${total}
 🚚 *Envío:* adicional, por cotizar.
 ⚠️ Envíen los datos para el pago y confirmen el total final.`;
-  const msg=`🛒 *SOLICITUD DE PEDIDO · ${BRAND.toUpperCase()}*
+  const msg=`${window.NAVIDAD?'🎄 ':''}🛒 *SOLICITUD DE PEDIDO · ${BRAND.toUpperCase()}*
 
 ${isShoe(currentProduct)?'👟':'👕'} *Producto:* ${currentProduct.name}
 🎨 *Color:* ${currentSel.color}
@@ -1069,6 +1128,51 @@ matchMedia('(prefers-color-scheme: light)').addEventListener('change',e=>{
   if(!saved)applyTheme(e.matches?'light':'dark');
 });
 paintThemeUI(document.documentElement.dataset.theme);
+
+/* ================================
+   NAVIDAD (se activa con window.NAVIDAD en el <head>)
+   ================================ */
+if(window.NAVIDAD){
+  document.querySelectorAll('[data-xmas-text]').forEach(el=>el.textContent=el.dataset.xmasText);
+  /* Ideas para regalar: cambia los ids para elegir otros productos */
+  const GIFTS=['conjunto-nike-polo-navidena','polo-tela-pana-deluxe','baggy-nike','air-jordan-4-white-cement','timberland-premium-6-inch'];
+  $('giftRow').innerHTML=GIFTS.map(id=>PRODUCTS.find(p=>p.id===id)).filter(Boolean).map(p=>`
+    <a class="index-card gift-card" href="#${p.id}">
+      <div class="ph"><span class="ribbon">${p.id==='conjunto-nike-polo-navidena'?'Especial Navidad':'Ideal para regalar'}</span><img src="${IMG_MD(coverOf(p))}" alt="" width="600" height="800" loading="lazy" decoding="async"></div>
+      <div class="meta"><span class="cat">${p.cat}</span><span class="nm">${esc(p.name)}</span>
+      <div class="row"><span class="pr">${p.price==null?'Consultar precio':fmt(p.price)}</span></div></div></a>`).join('');
+
+  /* Nieve: canvas ligero, se pausa si la pestaña no está visible */
+  const cv=$('snow'),ctx=cv.getContext('2d'),SNOW_KEY='tropicalecu.snow',btn=$('snowToggle');
+  let saved=null;try{saved=localStorage.getItem(SNOW_KEY)}catch(e){}
+  let on=saved?saved==='1':!reduceMotion.matches;
+  let flakes=[],raf=0,W=0,H=0,color='#fff';
+  const readColor=()=>{color=getComputedStyle(document.documentElement).getPropertyValue('--snow').trim()||'#fff'};
+  const mk=init=>({x:Math.random()*W,y:init?Math.random()*H:-6,r:.8+Math.random()*2.2,s:.25+Math.random()*.8,d:Math.random()*6.28,w:.2+Math.random()*.4});
+  function size(){
+    const dpr=Math.min(devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;
+    cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+    const n=Math.round(Math.min(70,Math.max(22,W/20)));
+    while(flakes.length<n)flakes.push(mk(true));flakes.length=n;
+  }
+  function frame(){
+    ctx.clearRect(0,0,W,H);ctx.fillStyle=color;ctx.beginPath();
+    for(const f of flakes){
+      f.y+=f.s;f.d+=.012;f.x+=Math.sin(f.d)*f.w;
+      if(f.y>H+6||f.x<-6||f.x>W+6)Object.assign(f,mk(false));
+      ctx.moveTo(f.x+f.r,f.y);ctx.arc(f.x,f.y,f.r,0,6.283);
+    }
+    ctx.fill();raf=requestAnimationFrame(frame);
+  }
+  const start=()=>{if(!raf&&on&&!document.hidden){cv.hidden=false;raf=requestAnimationFrame(frame)}};
+  const stop=()=>{cancelAnimationFrame(raf);raf=0;ctx.clearRect(0,0,W,H)};
+  function render(){btn.setAttribute('aria-pressed',String(on));btn.setAttribute('aria-label',on?'Apagar la nieve':'Encender la nieve');cv.hidden=!on;on?start():stop()}
+  btn.addEventListener('click',()=>{on=!on;try{localStorage.setItem(SNOW_KEY,on?'1':'0')}catch(e){};render()});
+  document.addEventListener('visibilitychange',()=>document.hidden?stop():start());
+  let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(size,150)},{passive:true});
+  new MutationObserver(readColor).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  readColor();size();render();
+}
 
 $('coForm').addEventListener('submit',e=>{
   e.preventDefault();
