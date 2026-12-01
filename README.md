@@ -9,6 +9,8 @@ Catálogo digital de **Tropical Ecu** (Ecuador) con dos líneas: **Ropa** (panta
 | `index.html` | La página completa (HTML, CSS y JS en un solo archivo) |
 | `img/` | Fotos de producto en WebP: completas, `md/` (tarjetas) y `sm/` (miniaturas) |
 | `img/og-cover.jpg` | Imagen de vista previa al compartir el enlace |
+| `img/brand/` | Logo (horizontal y apilado) y favicon en todos los tamaños |
+| `manifest.webmanifest` | Nombre e íconos para "Agregar a pantalla de inicio" |
 | `design-system/tropical-ecu/MASTER.md` | Colores, tipografía y reglas de diseño |
 | `.claude/skills/ui-ux-pro-max/` | Skill de diseño [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) (MIT) para Claude Code |
 

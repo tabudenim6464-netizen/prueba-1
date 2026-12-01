@@ -24,6 +24,19 @@
 
 Reglas: el mango no se usa para texto largo y el verde solo para acciones de WhatsApp o estados de éxito. Todo texto debe tener un contraste de al menos 4,5:1.
 
+## Tema claro / oscuro
+
+- `data-theme="dark|light"` va en `<html>`. Un script en el `<head>` lo aplica **antes de pintar**, así la página no parpadea. Si el usuario no ha elegido, se sigue el tema del sistema (`prefers-color-scheme`); la elección se guarda en `localStorage` (`tropicalecu.theme`).
+- **Tokens del modo claro:** `--bg #F6F4EF`, `--surface #FFFFFF`, `--text #151916` (16:1), `--muted #4A544E` (7,2:1), `--mango #9A5500` (5,2:1, para texto), `--leaf #0B6E3C` (5,8:1). Los botones mantienen sus fondos brillantes (`--mango-bg #FFB23F`, `--wa-bg #2BD47D`) con tinta oscura.
+- **Transición:** se usa View Transitions, con un círculo que se expande desde el botón en 420 ms. Es una sola animación sobre una captura de la página, así que no repinta cada elemento. En navegadores sin soporte, se usa una transición de colores de 250 ms. Con `prefers-reduced-motion`, el cambio es instantáneo.
+- **Controles:** un botón con sol y luna en el header y un selector "Apariencia: Claro / Oscuro" en el footer.
+- Lo que va sobre las fotos (flechas, contador, etiquetas) siempre lleva fondo oscuro y texto claro, en los dos temas.
+
+## Logo y favicon
+
+- **Logo:** "Tropical EC" en serif. Se usa como máscara CSS pintada con `--text`, de modo que cambia de color con el tema. En el header va la versión horizontal y en el footer la versión apilada completa (con "Creative Studio · Since 2025"). Las fuentes están en `img/brand/logo-h.png` y `img/brand/logo-stack.png`, y van incrustadas en el CSS.
+- **Favicon:** la "T" blanca sobre negro. Archivos: `img/brand/favicon.ico`, `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png` e `icon-512.png`, más `manifest.webmanifest`.
+
 ## Tipografía
 
 - **Títulos:** Anton, siempre en mayúsculas (pairing "Gen Z Brutal", recomendado para streetwear).
