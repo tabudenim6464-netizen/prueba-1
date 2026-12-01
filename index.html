@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B0F0D">
-<meta name="description" content="Tropical Ecu — catálogo de streetwear en Ecuador: pantalones baggy, cargo, conjuntos y polos. Elige color y talla y pide por WhatsApp.">
+<meta name="description" content="Tropical Ecu — catálogo de ropa y calzado urbano en Ecuador: pantalones baggy, cargo, conjuntos, polos, sneakers y botines. Elige color y talla y pide por WhatsApp.">
 <title>Tropical Ecu | Catálogo</title>
 <link rel="canonical" href="https://tabudenim6464-netizen.github.io/prueba-1/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Ccircle cx='18' cy='18' r='17' fill='%23FFB23F'/%3E%3Cpath d='M1 21h34M3 25.5h30M7 30h22' stroke='%230B0F0D' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tropical Ecu">
 <meta property="og:title" content="Tropical Ecu · Streetwear en Ecuador">
-<meta property="og:description" content="Pantalones baggy, cargo, conjuntos y polos. Paga contraentrega o con 5% de descuento por adelantado. Pedidos al WhatsApp 0980423367.">
+<meta property="og:description" content="Ropa y calzado urbano: pantalones baggy, cargo, conjuntos, polos, sneakers y botines. Paga contraentrega o con 5% de descuento por adelantado. Pedidos al WhatsApp 0980423367.">
 <meta property="og:image" content="https://tabudenim6464-netizen.github.io/prueba-1/img/og-cover.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:url" content="https://tabudenim6464-netizen.github.io/prueba-1/">
@@ -334,6 +334,24 @@ body:has(.lightbox[open]){overflow:hidden}
 }
 @media(max-width:360px){.buybar .btn{padding:0 14px;font-size:14px}.facts .fact{padding:12px 10px}.fact b{font-size:22px}}
 
+/* Navegación del header */
+.hnav{gap:4px;align-items:center}
+.hnav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;text-decoration:none;font-weight:700;font-size:14px;color:var(--muted);transition:color .2s var(--ease),background-color .2s var(--ease)}
+.hnav a:hover{color:var(--text);background:var(--surface)}
+/* Cabecera de cada línea */
+.line-head{border-top:1px solid var(--line);background:linear-gradient(180deg,var(--surface),var(--bg));padding:48px 0 8px;scroll-margin-top:68px}
+.line-head h2{font-family:var(--font-display);font-weight:400;text-transform:uppercase;font-size:clamp(56px,11vw,120px);line-height:.9;letter-spacing:1px;margin:10px 0 8px}
+.line-head p{margin:0;color:var(--muted);font-size:16px}
+.line-head+div>.product:first-child{border-top:0}
+/* Ficha: subtítulo, especificaciones, aviso */
+.sub{margin:-4px 0 12px;color:var(--muted);font-weight:600;font-size:15px}
+.specs{margin:14px 0 0;border-top:1px solid var(--line)}
+.specs div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
+.specs dt{color:var(--muted)}
+.specs dd{margin:0;font-weight:700;text-align:right}
+.legal{font-size:12px;color:var(--subtle);line-height:1.5;margin:14px 0 0}
+.photo-note.miss{color:var(--mango)}
+
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -347,7 +365,7 @@ body:has(.lightbox[open]){overflow:hidden}
       <span><span class="logo-text">Tropical <span>Ecu</span></span><span class="logo-sub">URBAN CLOTHES</span></span>
     </a>
     <div class="header-actions">
-      <a class="btn btn-ghost btn-sm hide-sm" href="#catalogo">Catálogo</a>
+      <nav class="hnav hide-sm" aria-label="Secciones"><a href="#ropa">Ropa</a><a href="#calzado">Calzado</a></nav>
       <a class="btn btn-wa btn-sm" id="headerWa" href="#" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp al 0980423367">
         <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
         <span class="wa-num">0980423367</span>
@@ -362,12 +380,12 @@ body:has(.lightbox[open]){overflow:hidden}
       <div>
         <span class="eyebrow">Streetwear · Ecuador</span>
         <h1>Fit amplio.<br><em>Actitud</em><br>tropical.</h1>
-        <p>Pantalones baggy, cargo, conjuntos y polos con estilo urbano. Elige el color y la talla, y haz tu pedido directo por WhatsApp.</p>
+        <p>Ropa y calzado con estilo urbano: pantalones baggy, cargo, conjuntos, polos, sneakers y botines. Elige color y talla, y haz tu pedido directo por WhatsApp.</p>
         <div class="hero-ctas">
           <a class="btn btn-mango" href="#catalogo">Ver catálogo
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
           </a>
-          <a class="btn btn-ghost" id="heroWa" href="#" target="_blank" rel="noopener">Hacer un pedido</a>
+          <a class="btn btn-ghost" href="#calzado">Ver calzado</a>
         </div>
         <p class="wa-line">Pedidos por WhatsApp: <a class="wa-num-link" href="#" target="_blank" rel="noopener"><b class="wa-num">0980423367</b></a></p>
         <div class="facts" id="facts"></div>
@@ -375,7 +393,7 @@ body:has(.lightbox[open]){overflow:hidden}
       <div class="hero-collage">
         <figure><img src="img/17.webp" alt="Pantalón Baggy Luxury Style Mafia en negro" width="1000" height="1500" fetchpriority="high"><figcaption>Baggy Luxury Style Mafia</figcaption></figure>
         <figure><img src="img/md/2.webp" alt="Baggy Nike en café oscuro" width="600" height="1168" decoding="async"><figcaption>Baggy Nike</figcaption></figure>
-        <figure><img src="img/md/39.webp" alt="Pantalón Baggy Luxury en negro" width="600" height="800" decoding="async"><figcaption>Baggy Luxury</figcaption></figure>
+        <figure><img src="img/md/132.webp" alt="Air Jordan 4 Retro White Cement" width="600" height="800" decoding="async"><figcaption>Air Jordan 4</figcaption></figure>
       </div>
     </div>
   </section>
@@ -400,7 +418,14 @@ body:has(.lightbox[open]){overflow:hidden}
     </div>
   </section>
 
-  <div id="products"></div>
+  <section class="line-head" id="ropa" aria-labelledby="ropaT">
+    <div class="wrap"><span class="eyebrow">Línea 01</span><h2 id="ropaT">Ropa</h2><p>Pantalones baggy y cargo, conjuntos y polos.</p></div>
+  </section>
+  <div id="products-ropa"></div>
+  <section class="line-head" id="calzado" aria-labelledby="calzadoT">
+    <div class="wrap"><span class="eyebrow">Línea 02</span><h2 id="calzadoT">Calzado</h2><p>Sneakers, botines y zuecos · Tallas 36 a 44.</p></div>
+  </section>
+  <div id="products-calzado"></div>
 
   <section class="section how" id="como-comprar" aria-labelledby="howTitle">
     <div class="wrap">
@@ -409,7 +434,7 @@ body:has(.lightbox[open]){overflow:hidden}
         <p>Tu pedido listo en tres pasos, sin crear cuentas.</p>
       </div>
       <ol class="steps">
-        <li><span class="step-n">1</span><b>Elige tu prenda</b><p>Escoge el modelo, el color y tu talla en el catálogo.</p></li>
+        <li><span class="step-n">1</span><b>Elige tu producto</b><p>Escoge la prenda o el calzado, el color y tu talla.</p></li>
         <li><span class="step-n">2</span><b>Elige cómo pagar</b><p>Contraentrega (pagas al recibir) o por adelantado con 5% de descuento.</p></li>
         <li><span class="step-n">3</span><b>Confirma por WhatsApp</b><p>Envías tu pedido al <b class="wa-num">0980423367</b> y te confirmamos el envío a tu ciudad.</p></li>
       </ol>
@@ -461,7 +486,7 @@ body:has(.lightbox[open]){overflow:hidden}
             <span class="payment-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/></svg></span>
             <span class="payment-text">
               <strong>Pago contraentrega</strong>
-              <small>Abona el envío por adelantado y paga tu prenda cuando la recibas.</small>
+              <small>Abona el envío por adelantado y paga tu pedido cuando lo recibas.</small>
               <span class="payment-pill">PAGA AL RECIBIR</span>
             </span>
           </label>
@@ -470,7 +495,7 @@ body:has(.lightbox[open]){overflow:hidden}
             <span class="payment-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/></svg></span>
             <span class="payment-text">
               <strong>Pago anticipado</strong>
-              <small>Recibe un 5% de descuento en el precio de tu prenda.</small>
+              <small>Recibe un 5% de descuento en el precio de tu pedido.</small>
               <span class="payment-pill">5% DE DESCUENTO</span>
             </span>
           </label>
@@ -479,7 +504,7 @@ body:has(.lightbox[open]){overflow:hidden}
 
         <div class="payment-detail" id="paymentDetail" aria-live="polite" hidden>
           <strong id="paymentMessage"></strong>
-          <div class="payment-breakdown"><span>Precio de la prenda</span><b id="paymentBase">—</b></div>
+          <div class="payment-breakdown"><span>Precio del producto</span><b id="paymentBase">—</b></div>
           <div class="payment-breakdown discount" id="paymentDiscountRow" hidden><span>Descuento del 5%</span><b id="paymentDiscount">—</b></div>
           <div class="payment-breakdown total"><span id="paymentDueLabel">A pagar al recibir</span><b id="paymentDue">—</b></div>
           <p class="payment-note" id="paymentNote"></p>
@@ -501,7 +526,7 @@ body:has(.lightbox[open]){overflow:hidden}
       </section>
     </div>
     <footer class="co-foot">
-      <div class="co-total"><span>Prenda</span><b id="coTotal">—</b><small>+ envío por confirmar</small></div>
+      <div class="co-total"><span>Producto</span><b id="coTotal">—</b><small>+ envío por confirmar</small></div>
       <button type="submit" class="btn btn-wa"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>Enviar por WhatsApp</button>
     </footer>
   </form>
@@ -515,6 +540,7 @@ const WA_NUMBER='593'+WA_DISPLAY.slice(1); // formato internacional para wa.me
 const waLink=msg=>'https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(msg);
 const range=(a,b)=>{const r=[];for(let n=a;n<=b;n+=2)r.push(String(n));return r};
 const LETTERS=['S','M','L','XL'];
+const seq=(a,b)=>{const r=[];for(let n=a;n<=b;n++)r.push(String(n));return r};
 
 /* Catálogo: edita precios, colores y tallas aquí */
 const PRODUCTS=[
@@ -552,26 +578,91 @@ const PRODUCTS=[
    colors:[['Negro','#111111',[41]]],sizes:[['Talla',range(30,40)]]},
   {id:'pantalon-baggy-nike',cat:'Pantalones',name:'Pantalón Baggy Nike',price:33,badge:'Nuevo',
    desc:'Pantalón de silueta baggy, pierna amplia y caída relajada. Ideal con camisetas y zapatillas.',
-   colors:[['Negro','#111111',[42]]],sizes:[['Talla',range(30,40)]]}
+   colors:[['Negro','#111111',[42]]],sizes:[['Talla',range(30,40)]]},
+  /* ===== CALZADO ===== */
+  {id:'boston-soft-footbed',cat:'Calzado',name:'Boston Soft Footbed',price:null,badge:'Nuevo',
+   sub:'Suede Leather · Zueco cerrado con hebilla ajustable',
+   desc:'Zueco cerrado de gamuza con hebilla ajustable. Cómodo para el día a día y fácil de combinar.',
+   specs:[['Tipo','Zueco / mule cerrado'],['Material','Gamuza (suede)']],
+   colors:[['Café oscuro','#4a3427',[101]],['Negro','#151515',[102]],['Rosado','#d9a3a5',[103]],['Camel','#b58a57',[104]]],
+   sizes:[['Talla',seq(36,44)]]},
+  {id:'nike-air-max-90-total-90-laser',cat:'Calzado',name:'Nike Air Max 90 “Total 90 Laser”',price:90,badge:'Nuevo',
+   sub:'Mad 90 Pack · Zest / Black / Fire Red / Gym Red',
+   desc:'Sneaker lifestyle con unidad Air visible y suela translúcida.',
+   specs:[['Referencia','HJ0624-758'],['Tipo','Sneaker lifestyle'],['Detalles','Unidad Air visible y suela translúcida']],
+   colors:[['Amarillo / negro / rojo','linear-gradient(135deg,#f2d10c 0 50%,#111 50% 75%,#d22 75%)',[]]],gallery:[105,106,107,108,109,110],
+   caps:{105:'Vista lateral',106:'Vista trasera',107:'Suela translúcida',108:'Detalle de puntera',109:'Detalle del talón',110:'Vista lateral posterior'},
+   sizes:[['Talla',seq(36,44)]]},
+  {id:'timberland-premium-6-inch',cat:'Calzado',name:'Timberland Premium 6-Inch Waterproof Boot',price:95,badge:'Nuevo',
+   sub:'Wheat / Miel · Botín clásico de 6 pulgadas',
+   desc:'Botín clásico de 6 pulgadas con cuello acolchado negro, cordones y suela dentada.',
+   specs:[['Referencia','TB110061713'],['Tipo','Botín outdoor / urbano']],
+   colors:[['Wheat / Miel','#c98f3c',[]]],gallery:[111,112,113,114,115,116],
+   caps:{111:'Presentación del modelo',112:'Vista lateral en uso',113:'Vista de los dos botines',114:'Vista de colección',115:'Detalle del cuello y lengüeta',116:'Detalle de la suela'},
+   sizes:[['Talla',seq(36,44)]]},
+  {id:'dior-b30-countdown',cat:'Calzado',name:'Dior B30 Countdown',price:120,badge:'Nuevo',
+   desc:'Sneaker de estilo deportivo con paneles técnicos y detalles en contraste.',
+   specs:[['Tipo','Sneaker lifestyle / deportivo']],
+   colors:[['Blanco / gris','linear-gradient(135deg,#f4f4f2 50%,#9b9b9b 50%)',[117]],['Negro / blanco','linear-gradient(135deg,#151515 50%,#f4f4f2 50%)',[118,119]]],
+   legal:'Nombre de referencia del modelo; no certifica autenticidad.',
+   sizes:[['Talla',seq(36,44)]]},
+  {id:'golden-goose-super-star',cat:'Calzado',name:'Golden Goose Super-Star',price:99,badge:'Nuevo',
+   desc:'Sneaker de perfil bajo con estrella lateral y acabado de inspiración vintage.',
+   specs:[['Tipo','Sneaker lifestyle / urbano']],
+   colors:[['Blanco / gris','linear-gradient(135deg,#f4f4f2 50%,#a5a5a5 50%)',[120,121]],['Blanco / negro','linear-gradient(135deg,#f4f4f2 50%,#151515 50%)',[122]],['Blanco / rojo','linear-gradient(135deg,#f4f4f2 50%,#c62828 50%)',[]]],
+   legal:'Nombre de referencia del diseño; no certifica autenticidad.',
+   sizes:[['Talla',seq(36,44)]]},
+  {id:'lv-skate-sneaker',cat:'Calzado',name:'LV Skate Sneaker',price:95,badge:'Nuevo',
+   sub:'Sneaker urbano · Inspiración skate de los 90',
+   desc:'Diseño de estilo skate con paneles contrastantes, aplicaciones tipo Monogram Flower, cordones gruesos y suela robusta.',
+   specs:[['Tipo','Sneaker urbano']],
+   colors:[['Blanco / negro','linear-gradient(135deg,#f4f4f2 50%,#151515 50%)',[]]],gallery:[124,125],
+   caps:{124:'Vista lateral',125:'Vista posterior'},
+   legal:'Nombre de referencia del diseño: Louis Vuitton LV Skate Sneaker. Las fotografías permiten identificar el estilo, pero no confirmar la autenticidad del producto ni un código SKU específico.',
+   sizes:[['Talla',seq(36,44)]]},
+  {id:'air-jordan-1-low-estilo-dior',cat:'Calzado',name:'Air Jordan 1 Low estilo Dior',price:110,badge:'Nuevo',
+   desc:'Sneaker low-top de inspiración Jordan con paneles blanco y azul marino, swoosh gris, perforaciones en la puntera y detalles gráficos de inspiración Dior.',
+   specs:[['Tipo','Sneaker low-top']],
+   colors:[['Blanco / azul marino / gris','linear-gradient(135deg,#f4f4f2 0 45%,#1d2b4f 45% 80%,#9aa0a6 80%)',[]]],gallery:[126,127,128,129],
+   caps:{126:'Vista lateral del modelo azul marino y blanco',127:'Detalle posterior y emblema del talón',128:'Vista superior y lengüeta',129:'Vista lateral del swoosh'},
+   legal:'Nombre comercial descriptivo del estilo. Las fotos no permiten confirmar que sea una colaboración oficial Dior x Jordan ni certificar autenticidad.',
+   sizes:[['Talla',seq(40,44)]]},
+  {id:'nike-st-charge-detroit-tough',cat:'Calzado',name:'Nike S.T. Charge “Detroit Tough” PE',price:110,badge:'Nuevo',
+   desc:'Sneaker deportivo con upper de malla blanca, swoosh metálico plateado, cordones en contraste, tirador rojo en el talón y suela translúcida de relieve pronunciado.',
+   specs:[['Tipo','Sneaker deportivo']],
+   colors:[['Blanco / hielo / rojo','linear-gradient(135deg,#f4f4f2 0 45%,#cfe3ef 45% 80%,#d22 80%)',[]]],gallery:[130,131],
+   caps:{130:'Vista lateral y suela translúcida',131:'Vista posterior y tirador rojo'},
+   legal:'Nombre de referencia del diseño identificado por sus rasgos visuales. No certifica autenticidad ni disponibilidad de un SKU específico.',
+   sizes:[['Talla',seq(40,44)]]},
+  {id:'air-jordan-4-white-cement',cat:'Calzado',name:'Air Jordan 4 Retro “White Cement”',price:110,badge:'Nuevo',
+   desc:'Zapatilla de inspiración basketball con base blanca, paneles gris cemento con efecto moteado, soportes laterales negros, malla en los paneles y acentos rojos en la suela.',
+   specs:[['Tipo','Sneaker basketball / lifestyle']],
+   colors:[['White / Cement Grey / Black / Fire Red','linear-gradient(135deg,#f4f4f2 0 40%,#a3a3a3 40% 70%,#151515 70% 88%,#d22 88%)',[]]],gallery:[132,133,134,135,136],
+   caps:{132:'Vista lateral principal',133:'Vista posterior y emblema',134:'Vista lateral opuesta',135:'Detalle de panel y ojales',136:'Suela y patrón de tracción'},
+   legal:'Nombre de referencia del diseño según sus rasgos visuales y la combinación White Cement. Las fotografías no permiten certificar autenticidad ni confirmar un SKU específico.',
+   sizes:[['Talla',seq(36,44)]]}
 ];
 
 const fmt=p=>p==null?'Consultar':'$'+(Number.isInteger(p)?p.toFixed(2):p.toFixed(2));
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
 const coverOf=p=>(p.colors.find(c=>c[2].length)||{2:[]})[2][0]??p.gallery[0];
+const allImgs=p=>p.gallery||p.colors.flatMap(c=>c[2]);
+const isShoe=p=>p.cat==='Calzado';
+const lineNum=p=>PRODUCTS.filter(x=>isShoe(x)===isShoe(p)).indexOf(p)+1;
 
 /* Enlaces generales */
 const generic=waLink(`Hola ${BRAND}, quiero hacer un pedido. ¿Me ayudan?`);
-['headerWa','heroWa','footerWa'].forEach(id=>document.getElementById(id).href=generic);
+['headerWa','footerWa'].forEach(id=>document.getElementById(id).href=generic);
 document.querySelectorAll('.wa-num-link').forEach(a=>a.href=generic);
 document.querySelectorAll('.wa-num').forEach(e=>e.textContent=WA_DISPLAY);
 
 /* Hero */
 const totalColors=PRODUCTS.reduce((n,p)=>n+p.colors.length,0);
 document.getElementById('facts').innerHTML=
-  `<div class="fact"><b>${PRODUCTS.length}</b><span>modelos disponibles</span></div>`+
+  `<div class="fact"><b>${PRODUCTS.length}</b><span>modelos de ropa y calzado</span></div>`+
   `<div class="fact"><b>${totalColors}+</b><span>colores para elegir</span></div>`+
-  `<div class="fact"><b>30–42</b><span>tallas y S a XL</span></div>`;
+  `<div class="fact"><b>36–44</b><span>tallas en calzado</span></div>`;
 
 
 /* Datos estructurados para buscadores */
@@ -598,23 +689,26 @@ document.getElementById('indexGrid').innerHTML=PRODUCTS.map(p=>{
 }).join('');
 
 /* Bloques de producto */
-const root=document.getElementById('products');
 PRODUCTS.forEach((p,pi)=>{
+  const root=document.getElementById(isShoe(p)?'products-calzado':'products-ropa'),num=pad(lineNum(p));
   const st={color:0,photo:null,sizes:p.sizes.map(g=>g[1][0])};
   const singlePerColor=!p.gallery&&p.colors.every(c=>c[2].length===1);
   const sec=document.createElement('section');
   sec.className='product';sec.id=p.id;sec.setAttribute('aria-labelledby',p.id+'-t');
   sec.innerHTML=`<div class="wrap product-grid">
     <div class="gallery">
-      <div class="stage"><span class="num">${pad(pi+1)}</span><img alt="" decoding="async" loading="lazy" draggable="false"><button type="button" class="st-nav prev" aria-label="Foto anterior"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button type="button" class="st-nav next" aria-label="Foto siguiente"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button><button type="button" class="st-zoom" aria-label="Ver foto en pantalla completa"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button><span class="st-count" aria-hidden="true"></span></div>
+      <div class="stage"><span class="num">${num}</span><img alt="" decoding="async" loading="lazy" draggable="false"><button type="button" class="st-nav prev" aria-label="Foto anterior"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button type="button" class="st-nav next" aria-label="Foto siguiente"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button><button type="button" class="st-zoom" aria-label="Ver foto en pantalla completa"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button><span class="st-count" aria-hidden="true"></span></div>
       <div class="thumbs" role="group" aria-label="Fotos de ${esc(p.name)}"></div>
       ${p.note?`<p class="photo-note">${esc(p.note)}</p>`:''}
+      <p class="photo-note miss" hidden>Aún no tenemos foto de este color. Pídela por WhatsApp y te la enviamos.</p>
     </div>
     <div class="info">
-      <div class="top"><span class="eyebrow">${p.cat} · ${pad(pi+1)}</span><span class="badge ${p.badge==='Nuevo'?'new':''}">${p.badge}</span></div>
+      <div class="top"><span class="eyebrow">${p.cat} · ${num}</span><span class="badge ${p.badge==='Nuevo'?'new':''}">${p.badge}</span></div>
       <h2 id="${p.id}-t">${esc(p.name)}</h2>
+      ${p.sub?`<p class="sub">${esc(p.sub)}</p>`:''}
       <div class="price ${p.price==null?'ask':''}"><b>${p.price==null?'Precio a consultar':fmt(p.price)}</b>${p.price!=null?`<span>USD${p.priceNote?' · '+p.priceNote:''}</span>`:''}</div>
       <p class="desc">${esc(p.desc)}</p>
+      ${p.specs?`<dl class="specs">${p.specs.map(s=>`<div><dt>${esc(s[0])}</dt><dd>${esc(s[1])}</dd></div>`).join('')}</dl>`:''}
       <div class="field">
         <div class="field-label"><span>Color</span><output class="color-out"></output></div>
         <div class="chips" role="group" aria-label="Color">${p.colors.map((c,i)=>`<button type="button" class="chip" data-color="${i}" aria-pressed="false"><i style="background:${c[1]}"></i>${esc(c[0])}</button>`).join('')}</div>
@@ -630,6 +724,7 @@ PRODUCTS.forEach((p,pi)=>{
           Hacer pedido</button>
         <p class="hint">Paga contraentrega o por adelantado con 5% de descuento · WhatsApp <b>${WA_DISPLAY}</b></p>
       </div>
+      ${p.legal?`<p class="legal">${esc(p.legal)}</p>`:''}
     </div></div>`;
   root.appendChild(sec);
 
@@ -637,7 +732,8 @@ PRODUCTS.forEach((p,pi)=>{
   const photos=()=>{
     if(p.gallery)return p.gallery.map(i=>({i,c:null}));
     if(singlePerColor)return p.colors.map((c,ci)=>({i:c[2][0],c:ci})).concat((p.extra||[]).map(i=>({i,c:null})));
-    return p.colors[st.color][2].map(i=>({i,c:null}));
+    const own=p.colors[st.color][2];
+    return (own.length?own:allImgs(p)).map(i=>({i,c:null}));
   };
   function show(img,alt){
     if(stage.dataset.i==String(img))return;
@@ -650,9 +746,10 @@ PRODUCTS.forEach((p,pi)=>{
     const list=photos();
     if(st.photo==null||!list.some(x=>x.i===st.photo))st.photo=list[0].i;
     thumbs.hidden=list.length<2;
-    thumbs.innerHTML=list.map((x,k)=>`<button type="button" class="thumb" data-i="${x.i}" ${x.c!=null?`data-c="${x.c}"`:''} aria-current="${x.i===st.photo}" aria-label="${x.c!=null?'Ver color '+esc(p.colors[x.c][0]):'Ver foto '+(k+1)}"><img src="${IMG_SM(x.i)}" alt="" width="180" height="240" loading="lazy" decoding="async"></button>`).join('');
+    thumbs.innerHTML=list.map((x,k)=>`<button type="button" class="thumb" data-i="${x.i}" ${x.c!=null?`data-c="${x.c}"`:''} aria-current="${x.i===st.photo}" aria-label="${x.c!=null?'Ver color '+esc(p.colors[x.c][0]):(p.caps&&p.caps[x.i]?esc(p.caps[x.i]):'Ver foto '+(k+1))}"><img src="${IMG_SM(x.i)}" alt="" width="180" height="240" loading="lazy" decoding="async"></button>`).join('');
     const colorName=p.colors[st.color][0];
-    show(st.photo,`${p.name} — ${colorName}`);
+    show(st.photo,`${p.name} — ${p.caps&&p.caps[st.photo]?p.caps[st.photo]:colorName}`);
+    sec.querySelector('.miss').hidden=!!(p.gallery||p.colors[st.color][2].length);
     const idx=list.findIndex(x=>x.i===st.photo);
     sec.querySelectorAll('.st-nav').forEach(b=>b.hidden=list.length<2);
     sec.querySelector('.st-count').textContent=list.length>1?(idx+1)+' / '+list.length:'';
@@ -739,11 +836,11 @@ function updatePaymentSummary(){
   if(selectedPayment==='cod'){
     $('paymentMessage').textContent='¡Perfecto! Seleccionaste pagar al recibir.';
     $('paymentDueLabel').textContent='A pagar al recibir';
-    $('paymentNote').textContent='Solo pagas el envío por adelantado; la prenda'+(t.due!=null?' ('+dollarsFromCents(t.due)+')':'')+' la pagas cuando llegue. Te confirmamos el costo del envío y cómo abonarlo por WhatsApp.';
+    $('paymentNote').textContent='Solo pagas el envío por adelantado; el producto'+(t.due!=null?' ('+dollarsFromCents(t.due)+')':'')+' lo pagas cuando llegue. Te confirmamos el costo del envío y cómo abonarlo por WhatsApp.';
   }else{
-    $('paymentMessage').textContent='¡Excelente! Tu prenda tiene 5% de descuento por pago anticipado.';
-    $('paymentDueLabel').textContent='Prenda con descuento';
-    $('paymentNote').textContent=(t.due!=null?'Pagas '+dollarsFromCents(t.due)+' por la prenda. ':'El 5% se aplica sobre el precio que te confirmemos. ')+'El envío es adicional y te lo confirmamos por WhatsApp junto con los datos para el pago.';
+    $('paymentMessage').textContent='¡Excelente! Tu pedido tiene 5% de descuento por pago anticipado.';
+    $('paymentDueLabel').textContent='Con descuento';
+    $('paymentNote').textContent=(t.due!=null?'Pagas '+dollarsFromCents(t.due)+' por el producto. ':'El 5% se aplica sobre el precio que te confirmemos. ')+'El envío es adicional y te lo confirmamos por WhatsApp junto con los datos para el pago.';
   }
 }
 document.querySelectorAll('input[name="paymentMethod"]').forEach(r=>r.addEventListener('change',()=>{
@@ -809,18 +906,18 @@ function sendPaymentOrder(customer){
   const precio=money(t.base),total=money(t.due);
   const paymentInfo=selectedPayment==='cod'
 ? `📦 *Forma de pago: CONTRAENTREGA*
-💵 *Prenda al recibir:* ${total}
+💵 *Producto al recibir:* ${total}
 🚚 *Envío:* se abona por adelantado (valor por confirmar).
 ⚠️ Confirmen el costo del envío y cómo abonarlo antes de procesar el pedido.`
 : `💳 *Forma de pago: ANTICIPADO*
-💵 *Precio de la prenda:* ${precio}
+💵 *Precio del producto:* ${precio}
 🎁 *Descuento 5%:* ${t.discount==null?'sobre el precio confirmado':'-'+dollarsFromCents(t.discount)}
-✅ *Prenda con descuento:* ${total}
+✅ *Con descuento:* ${total}
 🚚 *Envío:* adicional, por cotizar.
 ⚠️ Envíen los datos para el pago y confirmen el total final.`;
   const msg=`🛒 *SOLICITUD DE PEDIDO · ${BRAND.toUpperCase()}*
 
-👕 *Producto:* ${currentProduct.name}
+${isShoe(currentProduct)?'👟':'👕'} *Producto:* ${currentProduct.name}
 🎨 *Color:* ${currentSel.color}
 📐 *${currentSel.sizes.map(s=>s[0]+':* '+s[1]).join('\n📐 *')}
 

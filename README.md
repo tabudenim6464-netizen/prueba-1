@@ -1,6 +1,6 @@
 # Tropical Ecu — Catálogo
 
-Catálogo digital de streetwear de **Tropical Ecu** (Ecuador): pantalones baggy, cargo, conjuntos y polos. Los pedidos se hacen por WhatsApp al **0980423367**, con pago contraentrega o anticipado con 5% de descuento.
+Catálogo digital de **Tropical Ecu** (Ecuador) con dos líneas: **Ropa** (pantalones baggy y cargo, conjuntos, polos) y **Calzado** (sneakers, botines y zuecos, tallas 36–44). Los pedidos se hacen por WhatsApp al **0980423367**, con pago contraentrega o anticipado con 5% de descuento.
 
 ## Archivos
 
@@ -14,7 +14,9 @@ Catálogo digital de streetwear de **Tropical Ecu** (Ecuador): pantalones baggy,
 
 ## Editar productos
 
-En `index.html`, busca `const PRODUCTS=[`. Cada producto tiene `name`, `price`, `desc`, `colors` (`[nombre, color, [fotos]]`) y `sizes`. Los números de las fotos corresponden a los archivos de `img/`.
+En `index.html`, busca `const PRODUCTS=[`. Cada producto tiene `name`, `price`, `desc`, `colors` (`[nombre, color, [fotos]]`) y `sizes`. Los números de las fotos corresponden a los archivos de `img/`: del 1 al 42 son de ropa y del 101 al 136 de calzado.
+
+El calzado usa `cat:'Calzado'` y puede llevar además `sub` (subtítulo), `specs` (ficha técnica), `gallery` y `caps` (fotos con su descripción) y `legal` (nota al pie). Todo producto con `cat:'Calzado'` aparece automáticamente en la línea Calzado y en su filtro.
 
 El número de WhatsApp se cambia en una sola línea: `const WA_DISPLAY='0980423367';`.
 

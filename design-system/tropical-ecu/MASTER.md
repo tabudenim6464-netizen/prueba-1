@@ -37,6 +37,12 @@ Reglas: el mango no se usa para texto largo y el verde solo para acciones de Wha
 - **Galería:** foto principal en proporción 4/5 con `object-fit: contain` y miniaturas de 64–72 px. Si el producto tiene una sola foto, no se muestran miniaturas.
 - **Ventana de pedido (`<dialog>`):** en celular es una hoja inferior y en escritorio va centrada. Pagos: contraentrega o anticipado con −5%. Valida en línea y, al enviar, muestra un resumen de errores con enlaces.
 
+## Líneas de producto
+
+- La página tiene dos líneas, **Ropa** (`#ropa`) y **Calzado** (`#calzado`), cada una con un encabezado grande en Anton y su propia numeración (01–09).
+- La ficha de calzado agrega un subtítulo, una ficha técnica (`<dl class="specs">`) y una nota legal pequeña al pie (`.legal`).
+- Los textos del pedido y del pago son genéricos ("producto", "pedido") para servir a las dos líneas. En el mensaje de WhatsApp se usa 👟 para calzado y 👕 para ropa.
+
 ## Celular (menos de 900 px)
 
 - **Portada:** las fotos van primero, en una franja de 3, y debajo el título.
