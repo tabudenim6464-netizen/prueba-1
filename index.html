@@ -686,6 +686,15 @@ const PRODUCTS=[
   {id:'pantalon-baggy-nike',cat:'Pantalones',name:'Pantalón Baggy Nike',price:33,badge:'Nuevo',
    desc:'Pantalón de silueta baggy, pierna amplia y caída relajada. Ideal con camisetas y zapatillas.',
    colors:[['Negro','#111111',[42]]],sizes:[['Talla',range(30,40)]]},
+  {id:'pantalon-luxury-cc',cat:'Pantalones',name:'Pantalón Luxury CC',price:30,badge:'Nuevo',cover:201,
+   desc:'Silueta amplia, caída relajada y cintura elástica con cordón ajustable. Una opción cómoda y versátil para tus outfits urbanos.',
+   colors:[['Gris','#a5a5a8',[203,201]],['Blanco','#f5f5f2',[201]],['Azul marino','#11182d',[202,201]],['Negro','#090909',[204,201]],['Crema','#e8e1d3',[201]]],
+   note:'Blanco y crema se ven en la foto de grupo con los 5 colores.',
+   sizes:[['Talla',range(30,40)]]},
+  {id:'heritage-wide-fit',cat:'Pantalones',name:'Heritage Wide Fit',price:35,badge:'Nuevo',
+   desc:'Pantalón de corte wide fit con acabado suave, cintura cómoda y detalle bordado. Un diseño de inspiración clásica con presencia urbana y elegante.',
+   colors:[['Gris jaspeado','#d6d6d4',[205]],['Negro','#090909',[206]],['Azul marino','#111a35',[207]]],
+   sizes:[['Talla',range(30,40)]]},
   /* ===== CALZADO ===== */
   {id:'boston-soft-footbed',cat:'Calzado',name:'Boston Soft Footbed',price:null,badge:'Nuevo',
    sub:'Suede Leather · Zueco cerrado con hebilla ajustable',
@@ -753,7 +762,7 @@ const PRODUCTS=[
 const fmt=p=>p==null?'Consultar':'$'+(Number.isInteger(p)?p.toFixed(2):p.toFixed(2));
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
-const coverOf=p=>(p.colors.find(c=>c[2].length)||{2:[]})[2][0]??p.gallery[0];
+const coverOf=p=>p.cover??(p.colors.find(c=>c[2].length)||{2:[]})[2][0]??p.gallery[0];
 const allImgs=p=>p.gallery||p.colors.flatMap(c=>c[2]);
 const isShoe=p=>p.cat==='Calzado';
 const lineNum=p=>PRODUCTS.filter(x=>isShoe(x)===isShoe(p)).indexOf(p)+1;
